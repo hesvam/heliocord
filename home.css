@@ -321,7 +321,7 @@ img {
 .brand-logo {
    width: auto;
    height: 44px;
-   max-width: 160px;
+   max-width: 170px;
    object-fit: contain;
    border-radius: 0;
    filter: var(--logo-filter);
@@ -2038,8 +2038,8 @@ html.js-reveal-enabled .reveal-item.is-revealed {
    }
 
    .brand-logo {
-        height: 44px;
-        max-width: 160px;
+        height: 34px;
+        max-width: 150px;
    }
 
    .header-actions {
