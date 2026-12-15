@@ -177,9 +177,11 @@
      3. SERVICE SELECTION
   ========================================= */
 
+  const unavailableServices = new Set(["visual-identity", "social-media"]);
+
   function selectService(serviceKey) {
     const service = services[serviceKey];
-    if (!service) return;
+    if (!service || unavailableServices.has(serviceKey)) return;
 
     updateSloganVisibility(serviceKey);
 
@@ -916,9 +918,7 @@
 
   const serviceCardMap = {
     "logo-design": "logo-design",
-    "logo-redesign": "logo-redesign",
-    "visual-identity": "visual-identity",
-    "social-media": "social-media"
+    "logo-redesign": "logo-redesign"
   };
 
   serviceCards.forEach(card => {
