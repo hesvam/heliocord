@@ -27,7 +27,7 @@
     <!-- HEADER -->
     <header class="site-header">
       <a href="#home" class="brand" aria-label="HELIOCORD">
-        <img src="images/logo.png" alt="HELIOCORD" class="brand-logo" />
+        <img src="images/logo.svg" alt="HELIOCORD" class="brand-logo" />
       </a>
 
       <div class="header-actions">
@@ -186,7 +186,8 @@
         </article>
 
         <!-- VISUAL IDENTITY -->
-        <article class="service-card" data-service="visual-identity" aria-label="اختيار خدمة الهوية البصرية">
+        <article class="service-card is-coming-soon" data-service="visual-identity"
+          aria-label="اختيار خدمة الهوية البصرية">
 
           <span class="service-top">
             <span class="service-number">03 <span>/ 04</span></span>
@@ -230,12 +231,12 @@
             <span class="price-arrow"><i class="ri-arrow-left-line"></i></span>
           </span>
 
-          <button class="service-choose-button" type="button">اختار الخدمة <i class="ri-arrow-left-line"
-              aria-hidden="true"></i></button>
+          <button class="service-choose-button" type="button" disabled aria-disabled="true">قريبًا</button>
         </article>
 
         <!-- SOCIAL MEDIA -->
-        <article class="service-card" data-service="social-media" aria-label="اختيار خدمة تصميم السوشيال ميديا">
+        <article class="service-card is-coming-soon" data-service="social-media"
+          aria-label="اختيار خدمة تصميم السوشيال ميديا">
 
           <span class="service-top">
             <span class="service-number">04 <span>/ 04</span></span>
@@ -275,8 +276,7 @@
             <span class="price-arrow"><i class="ri-arrow-left-line"></i></span>
           </span>
 
-          <button class="service-choose-button" type="button">اختار الخدمة <i class="ri-arrow-left-line"
-              aria-hidden="true"></i></button>
+          <button class="service-choose-button" type="button" disabled aria-disabled="true">قريبًا</button>
         </article>
 
       </div>
@@ -297,25 +297,34 @@
         <button class="portfolio-filter" type="button" data-filter="social">Social Media</button>
       </div>
       <div class="portfolio-grid portfolio-track" dir="rtl">
-        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design — Project 01">
+        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design">
           <span class="portfolio-image"><img src="images/1.jpg" alt="نموذج تصميم شعار من أعمال HELIOCORD"
               loading="lazy" /></span><span class="portfolio-caption"><span class="portfolio-overlay-copy"><strong>WELLY
               </strong><small>LOGO DESIGN</small></span></span></button>
-        <button class="portfolio-item" type="button" data-category="branding" data-title="Brand Identity — Project 02">
-          <span class="portfolio-image"><img src="images/2.jpg" alt="نموذج هوية بصرية من أعمال HELIOCORD"
+        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design">
+          <span class="portfolio-image"><img src="images/2.jpg" alt="نموذج تصميم شعار من أعمال HELIOCORD"
+              loading="lazy" /></span><span class="portfolio-caption"><span class="portfolio-overlay-copy"><strong>BITTY
+                BEARS
+              </strong><small>LOGO DESIGN</small></span></span></button>
+        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design">
+          <span class="portfolio-image"><img src="images/3.jpg" alt="نموذج تصميم شعار من أعمال HELIOCORD"
               loading="lazy" /></span><span class="portfolio-caption"><span
               class="portfolio-overlay-copy"><strong>GURNAH COFFEE
-              </strong><small>BRANDING</small></span></span></button>
-        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design — Project 03">
-          <span class="portfolio-image"><img src="images/3.jpg" alt="نموذج تصميم شعار من أعمال HELIOCORD"
+              </strong><small>LOGO DESIGN</small></span></span></button>
+        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design">
+          <span class="portfolio-image"><img src="images/4.jpg" alt="نموذج تصميم شعار من أعمال HELIOCORD"
               loading="lazy" /></span><span class="portfolio-caption"><span
               class="portfolio-overlay-copy"><strong>HORIVENT
               </strong><small>LOGO DESIGN</small></span></span></button>
-        <button class="portfolio-item" type="button" data-category="social" data-title="Social Media — Project 04">
-          <span class="portfolio-image"><img src="images/4.jpg" alt="نموذج تصميم سوشيال ميديا من أعمال HELIOCORD"
-              loading="lazy" /></span><span class="portfolio-caption"><span class="portfolio-overlay-copy"><strong>AB
-                EXPRESS
-              </strong><small>SOCIAL MEDIA</small></span></span></button>
+        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design">
+          <span class="portfolio-image"><img src="images/5.jpg" alt="نموذج تصميم شعار من أعمال HELIOCORD"
+              loading="lazy" /></span><span class="portfolio-caption"><span
+              class="portfolio-overlay-copy"><strong>ONEXIENT
+              </strong><small>LOGO DESIGN</small></span></span></button>
+        <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design">
+          <span class="portfolio-image"><img src="images/6.jpg" alt="نموذج تصميم شعار من أعمال HELIOCORD"
+              loading="lazy" /></span><span class="portfolio-caption"><span class="portfolio-overlay-copy"><strong>TRUST MOTORS
+              </strong><small>LOGO DESIGN</small></span></span></button>
       </div>
       <p class="portfolio-empty" hidden>لا توجد أعمال في هذا التصنيف حاليًا.</p>
     </section>
@@ -423,12 +432,13 @@
                 </span>
               </label>
 
-              <label class="service-option">
-                <input type="radio" name="service_choice" value="visual-identity" />
+              <label class="service-option is-coming-soon">
+                <input type="radio" name="service_choice" value="visual-identity" disabled aria-disabled="true" />
 
                 <span class="service-option-content">
                   <span class="service-option-top">
                     <i class="ri-fingerprint-line"></i>
+                    <span class="coming-soon-label">قريبًا</span>
                     <span class="service-option-check"><i class="ri-check-line"></i></span>
                   </span>
 
@@ -442,12 +452,13 @@
                 </span>
               </label>
 
-              <label class="service-option">
-                <input type="radio" name="service_choice" value="social-media" />
+              <label class="service-option is-coming-soon">
+                <input type="radio" name="service_choice" value="social-media" disabled aria-disabled="true" />
 
                 <span class="service-option-content">
                   <span class="service-option-top">
                     <i class="ri-layout-grid-line"></i>
+                    <span class="coming-soon-label">قريبًا</span>
                     <span class="service-option-check"><i class="ri-check-line"></i></span>
                   </span>
 
@@ -488,7 +499,7 @@
                   required />
               </div>
 
-              <div class="field">
+              <div class="field full-width">
                 <label for="slogan">
                   السلوجان <span class="optional-label">(اختياري)</span>
                 </label>
