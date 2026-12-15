@@ -2038,8 +2038,8 @@ html.js-reveal-enabled .reveal-item.is-revealed {
    }
 
    .brand-logo {
-      height: 36px;
-      max-width: 135px;
+        height: 44px;
+        max-width: 160px;
    }
 
    .header-actions {
@@ -2337,4 +2337,62 @@ html[data-theme="light"] .home-eyebrow .status-dot {
    50% {
       box-shadow: 0 0 0 3px var(--pill-bg), 0 0 10px #000, 0 0 4px #000;
    }
+}
+
+
+/* =====================================================
+   COMING SOON — SERVICES NOT OPEN FOR ORDERS YET
+===================================================== */
+
+.service-card.is-coming-soon .service-choose-button,
+.service-option.is-coming-soon {
+   cursor: not-allowed;
+}
+
+.service-card.is-coming-soon .service-choose-button:disabled {
+   opacity: 0.58;
+   cursor: not-allowed;
+   box-shadow: none;
+}
+
+.service-card.is-coming-soon .service-choose-button:disabled:hover {
+   opacity: 0.58;
+}
+
+.service-option.is-coming-soon {
+   cursor: not-allowed;
+}
+
+.service-option.is-coming-soon .service-option-content {
+   opacity: 0.68;
+}
+
+.coming-soon-label {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   min-height: 23px;
+   padding: 2px 9px;
+   color: var(--text-secondary);
+   background: var(--pill-bg);
+   border: 1px solid var(--border-strong);
+   border-radius: var(--radius-pill);
+   font-size: 9px;
+   font-weight: 700;
+   line-height: 1.4;
+}
+
+.service-option.is-coming-soon .service-option-top {
+   position: relative;
+   justify-content: space-between;
+}
+
+.service-option.is-coming-soon .coming-soon-label {
+   position: absolute;
+   top: 0;
+   left: 0;
+}
+
+.service-option.is-coming-soon input:disabled+.service-option-content {
+   cursor: not-allowed;
 }
