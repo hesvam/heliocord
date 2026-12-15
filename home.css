@@ -3,6 +3,26 @@
    Dark & Light Mode / Minimal / RTL / Responsive
 ===================================================== */
 
+/* =====================================================
+   LOCAL ENGLISH FONT — LINUX LIBERTINE (TTF)
+===================================================== */
+
+@font-face {
+   font-family: "Linux Libertine";
+   src: url("fonts/LinuxLibertine-Regular.ttf") format("truetype");
+   font-style: normal;
+   font-weight: 400;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: "Linux Libertine";
+   src: url("fonts/LinuxLibertine-Bold.ttf") format("truetype");
+   font-style: normal;
+   font-weight: 700;
+   font-display: swap;
+}
+
 :root {
    --bg: #080808;
    --bg-elevated: #0d0d0d;
@@ -200,7 +220,7 @@ img {
    align-items: center;
    gap: 9px;
    color: var(--muted);
-   font: 600 9.5px/1.6 "Inter", "Cairo", sans-serif;
+   font: 600 9.5px/1.6 "Linux Libertine", "Cairo", sans-serif;
    letter-spacing: 1.4px;
    text-transform: uppercase;
 }
@@ -473,7 +493,7 @@ html[data-theme="light"] .theme-icon-dark {
 .hero-meta-index {
    display: block;
    color: var(--ink);
-   font: 800 28px/1 "Inter", sans-serif;
+   font: 800 28px/1 "Linux Libertine", sans-serif;
    letter-spacing: -1px;
 }
 
@@ -481,7 +501,7 @@ html[data-theme="light"] .theme-icon-dark {
    display: block;
    margin-top: 6px;
    color: var(--muted);
-   font: 600 8.5px/1.5 "Inter", sans-serif;
+   font: 600 8.5px/1.5 "Linux Libertine", sans-serif;
    letter-spacing: 1.4px;
 }
 
@@ -603,7 +623,7 @@ html[data-theme="light"] .theme-icon-dark {
 
 .price-value strong {
    color: var(--ink);
-   font: 800 18px/1 "Inter", sans-serif;
+   font: 800 18px/1 "Linux Libertine", sans-serif;
    letter-spacing: -0.4px;
 }
 
@@ -632,7 +652,7 @@ html[data-theme="light"] .theme-icon-dark {
 .service-info>span:nth-child(2) {
    margin-top: 4px;
    color: var(--muted);
-   font: 600 8.5px/1.5 "Inter", sans-serif;
+   font: 600 8.5px/1.5 "Linux Libertine", sans-serif;
    letter-spacing: 1.5px;
    text-transform: uppercase;
 }
@@ -672,7 +692,7 @@ html[data-theme="light"] .theme-icon-dark {
 
 .deliverables-heading>span:last-child {
    color: var(--muted);
-   font: 600 7.5px/1.4 "Inter", sans-serif;
+   font: 600 7.5px/1.4 "Linux Libertine", sans-serif;
    letter-spacing: 1.1px;
 }
 
@@ -865,13 +885,13 @@ html[data-theme="light"] .theme-icon-dark {
 
 .portfolio-caption strong {
    color: var(--ink);
-   font: 800 13px/1.4 "Inter", "Cairo", sans-serif;
+   font: 800 13px/1.4 "Linux Libertine", "Cairo", sans-serif;
    transition: opacity var(--transition-fast);
 }
 
 .portfolio-caption small {
    color: var(--muted);
-   font: 600 8.5px/1.5 "Inter", sans-serif;
+   font: 600 8.5px/1.5 "Linux Libertine", sans-serif;
    letter-spacing: 1px;
    text-transform: uppercase;
 }
@@ -949,7 +969,7 @@ html[data-theme="light"] .theme-icon-dark {
    background: var(--caption-bg);
    border: 1px solid var(--caption-border);
    border-radius: var(--radius-pill);
-   font: 600 10.5px/1.5 "Inter", sans-serif;
+   font: 600 10.5px/1.5 "Linux Libertine", sans-serif;
    letter-spacing: 0.8px;
 }
 
@@ -1041,7 +1061,7 @@ body.portfolio-modal-open {
    background: var(--pill-bg);
    border: 1px solid var(--border-strong);
    border-radius: var(--radius-pill);
-   font: 700 10.5px/1 "Inter", sans-serif;
+   font: 700 10.5px/1 "Linux Libertine", sans-serif;
    letter-spacing: 0.6px;
    direction: ltr;
 }
@@ -1189,7 +1209,7 @@ body.portfolio-modal-open {
    background: var(--pill-bg);
    border: 1px solid var(--border-strong);
    border-radius: var(--radius-sm);
-   font: 700 11px/1 "Inter", sans-serif;
+   font: 700 11px/1 "Linux Libertine", sans-serif;
 }
 
 .step-heading h3 {
@@ -1328,7 +1348,7 @@ body.portfolio-modal-open {
 .service-option-content>small {
    margin-top: 2px;
    color: var(--muted);
-   font: 600 8.5px/1.5 "Inter", sans-serif;
+   font: 600 8.5px/1.5 "Linux Libertine", sans-serif;
    letter-spacing: 1px;
 }
 
@@ -1349,7 +1369,7 @@ body.portfolio-modal-open {
 
 .service-option-price>strong {
    color: var(--ink);
-   font: 800 18px/1 "Inter", sans-serif;
+   font: 800 18px/1 "Linux Libertine", sans-serif;
 }
 
 .service-option-price>strong small {
@@ -1481,7 +1501,7 @@ body.portfolio-modal-open {
    display: block;
    margin-top: 1px;
    color: var(--muted);
-   font: 600 8px/1.4 "Inter", sans-serif;
+   font: 600 8px/1.4 "Linux Libertine", sans-serif;
    letter-spacing: 0.7px;
 }
 
@@ -1743,7 +1763,7 @@ html[data-theme="light"] .choice-item input[type="checkbox"]:checked {
 
 .selected-service-summary-price>strong {
    color: var(--ink);
-   font: 800 17px/1.2 "Inter", sans-serif;
+   font: 800 17px/1.2 "Linux Libertine", sans-serif;
 }
 
 .summary-payment-breakdown {
@@ -1774,7 +1794,7 @@ html[data-theme="light"] .choice-item input[type="checkbox"]:checked {
 
 .summary-payment-breakdown strong {
    color: var(--ink);
-   font: 700 15px/1.2 "Inter", sans-serif;
+   font: 700 15px/1.2 "Linux Libertine", sans-serif;
 }
 
 .privacy-note {
@@ -1938,7 +1958,7 @@ html[data-theme="light"] .choice-item input[type="checkbox"]:checked {
    padding: 18px 0;
    color: var(--muted);
    border-top: 1px solid var(--border);
-   font: 600 9.5px/1.6 "Inter", "Cairo", sans-serif;
+   font: 600 9.5px/1.6 "Linux Libertine", "Cairo", sans-serif;
    letter-spacing: 0.8px;
 }
 
@@ -2038,8 +2058,8 @@ html.js-reveal-enabled .reveal-item.is-revealed {
    }
 
    .brand-logo {
-        height: 34px;
-        max-width: 150px;
+      height: 34px;
+      max-width: 150px;
    }
 
    .header-actions {
@@ -2395,4 +2415,19 @@ html[data-theme="light"] .home-eyebrow .status-dot {
 
 .service-option.is-coming-soon input:disabled+.service-option-content {
    cursor: not-allowed;
+}
+
+/* =====================================================
+   ENGLISH TYPOGRAPHY — LINUX LIBERTINE
+===================================================== */
+
+.en,
+[lang="en"],
+.portfolio-filter.en,
+.copyright-text {
+   font-family: "Linux Libertine", "Cairo", Georgia, serif;
+}
+
+.portfolio-filter {
+   font-family: "Linux Libertine", "Cairo", Georgia, serif;
 }
