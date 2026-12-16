@@ -10,8 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
@@ -322,7 +321,8 @@
               </strong><small>LOGO DESIGN</small></span></span></button>
         <button class="portfolio-item" type="button" data-category="logo" data-title="Logo Design">
           <span class="portfolio-image"><img src="images/6.webp" alt="نموذج تصميم شعار من أعمال HELIOCORD"
-              loading="lazy" /></span><span class="portfolio-caption"><span class="portfolio-overlay-copy"><strong>TRUST MOTORS
+              loading="lazy" /></span><span class="portfolio-caption"><span class="portfolio-overlay-copy"><strong>TRUST
+                MOTORS
               </strong><small>LOGO DESIGN</small></span></span></button>
       </div>
       <p class="portfolio-empty" hidden>لا توجد أعمال في هذا التصنيف حاليًا.</p>
@@ -941,34 +941,69 @@
 
             </div>
 
-            <div class="selected-service-summary">
-
-              <span class="selected-service-summary-icon">
-                <i class="ri-checkbox-circle-line"></i>
-              </span>
-
-              <div>
-                <span>الخدمة المختارة</span>
-                <strong id="summary-service-name">تصميم شعار</strong>
-              </div>
-
-              <div class="selected-service-summary-price">
-                <span>تكلفة الخدمة</span>
-                <strong id="summary-service-price">500 ج.م</strong>
-              </div>
-
-              <div class="summary-payment-breakdown">
+            <section class="vodafone-payment" aria-labelledby="vodafone-payment-title">
+              <div class="vodafone-payment-top">
+                <span class="vodafone-payment-mark"><i class="ri-smartphone-line" aria-hidden="true"></i></span>
                 <div>
-                  <span>العربون عند بدء العمل (50%)</span>
-                  <strong id="summary-deposit">250 ج.م</strong>
+                  <span class="payment-kicker">PAYMENT METHOD / 01</span>
+                  <h4 id="vodafone-payment-title">فودافون كاش</h4>
+                  <p>حوّل قيمة العربون (50%) لتأكيد الطلب وبدء تنفيذ المشروع.</p>
                 </div>
+              </div>
+
+              <div class="vodafone-account">
                 <div>
-                  <span>المتبقي عند الموافقة على التصميم (50%)</span>
+                  <span>رقم التحويل</span>
+                  <strong dir="ltr">01025113915</strong>
+                </div>
+                <button type="button" class="copy-payment-number" id="copy-payment-number">
+                  <i class="ri-file-copy-line" aria-hidden="true"></i>
+                  <span>نسخ الرقم</span>
+                </button>
+              </div>
+
+              <div class="payment-service-details" aria-label="ملخص تكلفة الخدمة">
+                <div class="payment-service-row">
+                  <span>الخدمة المختارة</span>
+                  <strong id="summary-service-name">تصميم شعار</strong>
+                </div>
+                <div class="payment-service-row">
+                  <span>إجمالي تكلفة الخدمة</span>
+                  <strong id="summary-service-price">500 ج.م</strong>
+                </div>
+                <div class="payment-service-row payment-service-deposit">
+                  <span>المبلغ المطلوب تحويله الآن · العربون (50%)</span>
+                  <strong id="payment-deposit-amount">250 ج.م</strong>
+                </div>
+                <div class="payment-service-row payment-service-balance">
+                  <span>المتبقي بعد الموافقة على التصميم (50%)</span>
                   <strong id="summary-balance">250 ج.م</strong>
                 </div>
               </div>
 
-            </div>
+              <div class="payment-steps">
+                <span><i class="ri-arrow-left-line" aria-hidden="true"></i> افتح فودافون كاش وحوّل العربون.</span>
+                <span><i class="ri-arrow-left-line" aria-hidden="true"></i> احتفظ بصورة واضحة لإيصال التحويل.</span>
+                <span><i class="ri-arrow-left-line" aria-hidden="true"></i> ارفع صورة الإيصال بالأسفل لإرسالها مع
+                  طلبك.</span>
+              </div>
+
+              <div class="payment-proof-field field">
+                <label for="payment-proof">صورة إيصال التحويل <span class="required-mark">*</span></label>
+                <label class="upload-box payment-proof-upload" for="payment-proof">
+                  <input id="payment-proof" name="payment_proof" type="file" accept="image/jpeg,image/png,image/webp"
+                    required />
+                  <span class="upload-icon"><i class="ri-image-add-line" aria-hidden="true"></i></span>
+                  <span class="upload-content">
+                    <strong class="upload-title">اضغط لرفع صورة التحويل</strong>
+                    <span class="upload-formats">JPG أو PNG أو WEBP · الحد الأقصى 4 ميجابايت</span>
+                    <span class="upload-file-name" id="payment-proof-file-name">لم يتم اختيار أي صورة</span>
+                  </span>
+                </label>
+              </div>
+              <p class="payment-security-note"><i class="ri-lock-2-line" aria-hidden="true"></i> سيتم إرسال الإيصال
+                وبيانات مشروعك إلى HELIOCORD لمراجعة التحويل وتأكيد الطلب.</p>
+            </section>
 
             <p class="privacy-note">
               بياناتك تُستخدم فقط لمراجعة طلبك والتواصل معك بشأن الخدمة.
