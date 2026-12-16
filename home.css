@@ -1083,106 +1083,6 @@ body.portfolio-modal-open {
    transition: width 0.35s var(--ease-out);
 }
 
-/* Payment Policy Box */
-.payment-policy {
-   display: grid;
-   grid-template-columns: minmax(190px, 0.85fr) minmax(0, 1.65fr);
-   align-items: center;
-   gap: 18px;
-   margin: 0 0 28px;
-   padding: 16px 18px;
-   background: var(--pill-bg);
-   border: 1px solid var(--border);
-   border-radius: var(--radius-md);
-}
-
-.payment-policy-heading {
-   display: flex;
-   align-items: center;
-   gap: 11px;
-   min-width: 0;
-}
-
-.payment-policy-icon {
-   width: 36px;
-   height: 36px;
-   flex: 0 0 36px;
-   display: grid;
-   place-items: center;
-   color: var(--ink);
-   background: var(--surface);
-   border: 1px solid var(--border-strong);
-   border-radius: var(--radius-sm);
-   font-size: 16px;
-   line-height: 1;
-}
-
-.payment-policy-heading>span:last-child {
-   display: flex;
-   flex-direction: column;
-   gap: 2px;
-   min-width: 0;
-}
-
-.payment-policy-heading strong {
-   color: var(--ink);
-   font-size: 12px;
-   font-weight: 800;
-   line-height: 1.5;
-}
-
-.payment-policy-heading small {
-   color: var(--muted);
-   font-size: 10px;
-   line-height: 1.6;
-}
-
-.payment-policy-content {
-   display: grid;
-   grid-template-columns: repeat(2, minmax(0, 1fr));
-   gap: 12px;
-   min-width: 0;
-}
-
-.payment-policy-item {
-   display: flex;
-   align-items: flex-start;
-   gap: 10px;
-   min-width: 0;
-   padding: 12px 14px;
-   background: var(--surface);
-   border: 1px solid var(--border);
-   border-radius: var(--radius-sm);
-}
-
-.payment-policy-item>i {
-   flex: 0 0 auto;
-   margin-top: 2px;
-   color: var(--ink);
-   font-size: 16px;
-   line-height: 1;
-}
-
-.payment-policy-item>span {
-   display: flex;
-   flex-direction: column;
-   gap: 3px;
-   min-width: 0;
-}
-
-.payment-policy-item strong {
-   color: var(--ink);
-   font-size: 11px;
-   font-weight: 700;
-   line-height: 1.5;
-}
-
-.payment-policy-item small {
-   color: var(--text-secondary);
-   font-size: 10px;
-   line-height: 1.65;
-}
-
 /* Step Headings & Layout */
 .form-step {
    animation: fadeUp 0.3s var(--ease-out) both;
@@ -2185,18 +2085,6 @@ html.js-reveal-enabled .reveal-item.is-revealed {
       margin: 18px 0 22px;
    }
 
-   .payment-policy {
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding: 14px;
-   }
-
-   .payment-policy-content {
-      grid-template-columns: 1fr;
-      gap: 10px;
-   }
-
    .service-selection-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
@@ -2542,14 +2430,14 @@ html[data-theme="light"] .home-eyebrow .status-dot {
    border-radius: var(--radius-md);
 }
 
-.vodafone-account > div {
+.vodafone-account>div {
    display: flex;
    flex-direction: column;
    gap: 3px;
    min-width: 0;
 }
 
-.vodafone-account > div span {
+.vodafone-account>div span {
    color: var(--muted);
    font-size: 10px;
    line-height: 1.5;
@@ -2684,7 +2572,7 @@ html[data-theme="light"] .home-eyebrow .status-dot {
    flex: 1 1 auto;
 }
 
-.payment-proof-field > label:first-child {
+.payment-proof-field>label:first-child {
    display: block;
    margin-bottom: 6px;
    color: var(--ink);
