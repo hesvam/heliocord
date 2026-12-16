@@ -177,6 +177,21 @@
     return selected ? selected.value : "";
   };
 
+
+  /* =========================================
+     META PIXEL — EVENT TRACKING
+  ========================================= */
+  function trackMetaEvent(eventName, parameters = {}) {
+    if (typeof window.fbq !== "function") return;
+
+    try {
+      window.fbq("track", eventName, parameters);
+    } catch (error) {
+      // Tracking must never interrupt the website's core functionality.
+      console.warn("Meta Pixel event could not be sent:", eventName, error);
+    }
+  }
+
   /* =========================================
      3. SERVICE SELECTION
   ========================================= */
@@ -197,6 +212,15 @@
 
     serviceInput.value = service.name;
     servicePriceInput.value = service.price;
+
+    trackMetaEvent("ViewContent", {
+      content_name: service.name,
+      content_category: "Design Service",
+      content_ids: [serviceKey],
+      content_type: "product",
+      value: Number(service.price),
+      currency: "EGP"
+    });
 
     serviceFields.forEach(container => {
       const active = container.dataset.serviceFields === serviceKey;
@@ -919,6 +943,16 @@
           "حدثت مشكلة أثناء إرسال الطلب. حاول مرة أخرى."
         );
       }
+
+      // Count a lead only after the API confirms the order was received.
+      trackMetaEvent("Lead", {
+        content_name: service.name,
+        content_category: "Design Service",
+        content_ids: [selectedService],
+        content_type: "product",
+        value: Number(service.price),
+        currency: "EGP"
+      });
 
       form.reset();
 
