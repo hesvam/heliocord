@@ -10,7 +10,7 @@ export const config = {
 // Native multipart parsing + Telegram
 // =========================================
 
-const MAX_REQUEST_SIZE = 4.5 * 1024 * 1024;
+const MAX_REQUEST_SIZE = 8.5 * 1024 * 1024;
 const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
 
 // =========================================
@@ -242,6 +242,14 @@ export default async function handler(req, res) {
     // =========================================
 
     let logoImage = null;
+    const paymentProof = files.paymentProof || null;
+
+    if (!paymentProof) {
+      return res.status(400).json({
+        success: false,
+        message: "يرجى رفع صورة إيصال تحويل العربون.",
+      });
+    }
 
     if (service.trim() === "تصميم سوشيال ميديا") {
       // Social media image
@@ -297,6 +305,27 @@ export default async function handler(req, res) {
       });
     } else {
       console.log("No image attached to this order.");
+    }
+
+    // PAYMENT PROOF VALIDATION
+
+    const allowedPaymentTypes = [
+      "image/jpeg",
+      "image/png",
+    ];
+
+    if (!allowedPaymentTypes.includes(paymentProof.contentType)) {
+      return res.status(400).json({
+        success: false,
+        message: "يرجى رفع إيصال بصيغة JPG أو PNG.",
+      });
+    }
+
+    if (paymentProof.size === 0 || paymentProof.size > MAX_IMAGE_SIZE) {
+      return res.status(413).json({
+        success: false,
+        message: "حجم إيصال التحويل غير مناسب. الحد الأقصى 4 ميجابايت.",
+      });
     }
 
     // =========================================
@@ -375,6 +404,9 @@ export default async function handler(req, res) {
       "================================",
       `الخدمة: ${service.trim()}`,
       `تكلفة الخدمة : ${formattedPrice} ج.م`,
+      `عربون بدء العمل (50%): ${Math.ceil(servicePrice / 2).toLocaleString("en-US")} ج.م`,
+      "طريقة الدفع: Vodafone Cash",
+      "رقم التحويل: 01025113915",
       `رقم الطلب: ${referenceId}`,
       "",
       formatSection("بيانات العميل", customerItems),
@@ -427,6 +459,29 @@ export default async function handler(req, res) {
 
       await telegramRequest(token, "sendPhoto", photoForm);
     }
+
+    // =========================================
+    // SEND VODAFONE CASH PAYMENT PROOF
+    // =========================================
+
+    const proofForm = new FormData();
+    const proofBlob = new Blob(
+      [new Uint8Array(paymentProof.data)],
+      { type: paymentProof.contentType }
+    );
+
+    proofForm.append("chat_id", chatId);
+    proofForm.append(
+      "photo",
+      proofBlob,
+      paymentProof.filename || "vodafone-cash-payment-proof"
+    );
+    proofForm.append(
+      "caption",
+      `إيصال تحويل فودافون كاش — ${referenceId}\nالعربون: ${Math.ceil(servicePrice / 2).toLocaleString("en-US")} ج.م`
+    );
+
+    await telegramRequest(token, "sendPhoto", proofForm);
 
     // =========================================
     // 12. SEND ORDER DETAILS
