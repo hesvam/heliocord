@@ -177,21 +177,6 @@
     return selected ? selected.value : "";
   };
 
-
-  /* =========================================
-     META PIXEL — EVENT TRACKING
-  ========================================= */
-  function trackMetaEvent(eventName, parameters = {}) {
-    if (typeof window.fbq !== "function") return;
-
-    try {
-      window.fbq("track", eventName, parameters);
-    } catch (error) {
-      // Tracking must never interrupt the website's core functionality.
-      console.warn("Meta Pixel event could not be sent:", eventName, error);
-    }
-  }
-
   /* =========================================
      3. SERVICE SELECTION
   ========================================= */
@@ -212,15 +197,6 @@
 
     serviceInput.value = service.name;
     servicePriceInput.value = service.price;
-
-    trackMetaEvent("ViewContent", {
-      content_name: service.name,
-      content_category: "Design Service",
-      content_ids: [serviceKey],
-      content_type: "product",
-      value: Number(service.price),
-      currency: "EGP"
-    });
 
     serviceFields.forEach(container => {
       const active = container.dataset.serviceFields === serviceKey;
@@ -944,15 +920,17 @@
         );
       }
 
-      // Count a lead only after the API confirms the order was received.
-      trackMetaEvent("Lead", {
-        content_name: service.name,
-        content_category: "Design Service",
-        content_ids: [selectedService],
-        content_type: "product",
-        value: Number(service.price),
-        currency: "EGP"
-      });
+      // Meta Purchase fires only after the server confirms successful order submission.
+      // The tracked value is the 50% deposit, rounded up exactly like the payment summary.
+      const depositAmount = Math.ceil(service.price / 2);
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Purchase", {
+          value: depositAmount,
+          currency: "EGP"
+        }, {
+          eventID: referenceId
+        });
+      }
 
       form.reset();
 
