@@ -100,6 +100,10 @@
   const summaryServicePrice = document.getElementById("summary-service-price");
   const summaryDeposit = document.getElementById("summary-deposit");
   const summaryBalance = document.getElementById("summary-balance");
+  const paymentDepositAmount = document.getElementById("payment-deposit-amount");
+  const paymentProofInput = document.getElementById("payment-proof");
+  const paymentProofFileName = document.getElementById("payment-proof-file-name");
+  const copyPaymentNumber = document.getElementById("copy-payment-number");
 
   const serviceFields = [...form.querySelectorAll("[data-service-fields]")];
   const serviceCards = document.querySelectorAll(".service-card[data-service] .service-choose-button");
@@ -230,6 +234,11 @@
         `${balanceAmount.toLocaleString("en-US")} ج.م`;
     }
 
+    if (paymentDepositAmount) {
+      paymentDepositAmount.textContent =
+        `${depositAmount.toLocaleString("en-US")} ج.م`;
+    }
+
     clearErrors(steps[0]);
     clearErrors(steps[2]);
 
@@ -269,6 +278,72 @@
     if (!showSlogan) {
       sloganInput.value = "";
     }
+  }
+
+  /* =========================================
+     PAYMENT PROOF + VODAFONE CASH
+  ========================================= */
+
+  if (paymentProofInput && paymentProofFileName) {
+    paymentProofInput.addEventListener("change", () => {
+      const file = paymentProofInput.files?.[0];
+
+      paymentProofFileName.textContent = file
+        ? `تم اختيار: ${file.name}`
+        : "لم يتم اختيار أي صورة";
+
+      paymentProofFileName.classList.toggle("has-file", !!file);
+      paymentProofInput.closest(".field")?.classList.remove("is-invalid");
+      paymentProofInput.closest(".field")?.querySelector(".field-error-message")?.remove();
+    });
+  }
+
+  if (copyPaymentNumber) {
+    copyPaymentNumber.addEventListener("click", async () => {
+      const paymentNumber = "01025113915";
+      let copied = false;
+
+      // Clipboard API works only in secure contexts on supported browsers.
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(paymentNumber);
+          copied = true;
+        }
+      } catch (_) {
+        // Continue with the legacy fallback below.
+      }
+
+      // Fallback for localhost, HTTP hosting, or browsers blocking Clipboard API.
+      if (!copied) {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = paymentNumber;
+        temporaryInput.setAttribute("readonly", "");
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        temporaryInput.style.pointerEvents = "none";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.focus();
+        temporaryInput.select();
+        temporaryInput.setSelectionRange(0, temporaryInput.value.length);
+        try {
+          copied = document.execCommand("copy");
+        } catch (_) {
+          copied = false;
+        }
+        temporaryInput.remove();
+      }
+
+      const label = copyPaymentNumber.querySelector("span");
+      if (copied) {
+        if (label) {
+          label.textContent = "تم النسخ";
+          window.setTimeout(() => { label.textContent = "نسخ الرقم"; }, 1800);
+        }
+        showToast("تم نسخ رقم فودافون كاش.", true);
+      } else {
+        showToast("تعذر النسخ تلقائيًا. اضغط مطولًا على الرقم لنسخه.", false);
+      }
+    });
   }
 
   /* =========================================
@@ -465,7 +540,9 @@
                             ? "يرجى تحديد ألوان البراند التي سيتم استخدامها في التصميم."
                             : control.name === "social_content"
                               ? "يرجى إدخال المحتوى المطلوب تصميمه."
-                              : "يرجى استكمال هذا الحقل.";
+                              : control.name === "payment_proof"
+                                ? "يرجى رفع صورة إيصال التحويل لتأكيد الدفع."
+                                : "يرجى استكمال هذا الحقل.";
       } else if (
         control.name === "phone" &&
         !/^01\d{9}$/.test(value)
@@ -825,6 +902,10 @@
         formData.append("logoImage", currentLogoInput.files[0]);
       }
 
+      if (paymentProofInput?.files?.length) {
+        formData.append("paymentProof", paymentProofInput.files[0]);
+      }
+
       const response = await fetch("/api/submit", {
         method: "POST",
         body: formData
@@ -850,6 +931,15 @@
 
       if (socialLogoInput) {
         socialLogoInput.value = "";
+      }
+
+      if (paymentProofInput) {
+        paymentProofInput.value = "";
+      }
+
+      if (paymentProofFileName) {
+        paymentProofFileName.textContent = "لم يتم اختيار أي صورة";
+        paymentProofFileName.classList.remove("has-file");
       }
 
       if (uploadFileName) {
